@@ -1,0 +1,28 @@
+<% const first = !page.current || page.current === 1; %>
+<% if(first) { %>
+<section class="hero">
+  <div class="intro">
+    <div class="kicker"><i></i> <%= config.author %> <span>/</span> SINCE <%= theme.since %></div>
+    <h1>写代码，也写<span>笔记<svg viewBox="0 0 114 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9Q54 -1 111 5M32 10Q67 5 99 7"/></svg></span>。</h1>
+    <p>从第一道 Java 练习到云计算课堂，<br>在这里记录编程实践、解题思路和教学心得。</p>
+    <div class="actions"><a class="primary" href="<%= url_for('archives/') %>">浏览全部文章 <svg><use href="#arrow"/></svg></a><a class="plain" href="<%= theme.github %>" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#up-right"/></svg></a></div>
+  </div>
+  <div class="desk"><img alt="" fetchpriority="high" width="520" height="340" src="<%= url_for('assets/desk.svg') %>"></div>
+</section>
+<% } %>
+<div class="columns <%= first ? '' : 'continuation' %>">
+  <section class="stream">
+    <div class="section-head"><% if(first) { %><h2>最近文章</h2><% } else { %><h1>文章列表</h1><% } %><span class="count">共 <%= site.posts.length %> 篇</span></div>
+    <% page.posts.each(function(p) { %><%- partial('_partial/entry',{item:p}) %><% }) %>
+    <%- partial('_partial/pages') %>
+  </section>
+  <aside class="sidebar"><div class="section-head"><h2>专题索引</h2><a class="muted all" href="<%= url_for('categories/') %>">全部 <svg><use href="#arrow"/></svg></a></div>
+    <div class="subjects">
+    <% for(const topic of ce_topics(site.categories)) { const icon=ce_icon(topic.name); %>
+      <a href="<%= url_for(topic.path) %>"><span class="tile <%= icon %>"><svg><use href="#<%= icon %>"/></svg></span><%= topic.name %><span class="qty"><%= topic.length %></span></a>
+    <% } %>
+    </div>
+    <div class="subsection"><h3>按年份阅读</h3><% for(const [year,count] of ce_archives(site.posts)) { %><a class="yearlink" href="<%= url_for('archives/'+year+'/') %>"><%= year %> 年 <span class="qty"><%= count %> 篇</span></a><% } %></div>
+    <a class="feed" href="<%= url_for('atom.xml') %>"><svg><use href="#rss"/></svg> 订阅文章更新 <svg class="small"><use href="#up-right"/></svg></a>
+  </aside>
+</div>

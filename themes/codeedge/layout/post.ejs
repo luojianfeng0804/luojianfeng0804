@@ -1,0 +1,17 @@
+<% const c=page.categories.first(); const contents=toc(page.content,{list_number:false,max_depth:4}); %>
+<article class="reading">
+  <div class="post-main">
+    <div class="crumb"><a href="<%= url_for('/') %>">首页</a><span>/</span><a href="<%= url_for('archives/') %>">归档</a><% if(c) { %><span>/</span><a href="<%= url_for(c.path) %>"><%= c.name %></a><% } %></div>
+    <header class="posthead"><h1><%= page.title.trim() %></h1>
+      <div class="meta"><span><%= config.author %></span><time datetime="<%= page.date.toISOString() %>"><%= date(page.date,'YYYY.MM.DD') %></time><span><%= ce_minutes(page) %> 分钟阅读</span></div>
+    </header>
+    <% if(contents) { %><details class="mobile-toc"><summary>文章目录</summary><%- contents %></details><% } %>
+    <div class="prose"><%- page.content %></div>
+    <div class="tags posttags"><% page.tags.each(t=> { %><a href="<%= url_for(t.path) %>"># <%= t.name %></a><% }) %></div>
+    <nav class="adjacent" aria-label="相邻文章">
+      <% if(page.prev) { %><a href="<%= url_for(page.prev.path) %>"><small>← 较新一篇</small><%= page.prev.title.trim() %></a><% } %>
+      <% if(page.next) { %><a class="older" href="<%= url_for(page.next.path) %>"><small>较早一篇 →</small><%= page.next.title.trim() %></a><% } %>
+    </nav>
+  </div>
+  <aside class="post-aside"><div class="pin"><% if(contents) { %><h2>文章目录</h2><nav aria-label="文章目录"><%- contents %></nav><% } %><a class="back" href="#top">回到顶部 ↑</a></div></aside>
+</article><div class="progress" aria-hidden="true"></div>

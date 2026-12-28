@@ -1,7 +1,9 @@
 ---
 title: Python任务 第一次打卡
 date: 2019-06-21 17:34:16
-tags:
+categories: [Python]
+tags: [Anaconda, Python 基础]
+description: "搭建 Anaconda 环境，认识解释器，试写第一个带输入、输出和条件判断的程序。"
 ---
 ## 一、环境搭建：anaconda环境配置、解释器
 ### 1.环境搭建
@@ -39,7 +41,7 @@ Python变量使用前可以不指定数据类型，但使用前必须赋值
 多行注释用三个单引号 ‘’’ 或者三个双引号 “”” 将注释括起来
 ### 3.“：”作用
 :作用为标识if语句的分支，如：
-``` bash
+```python
 >>> x = int(input("Please enter an integer: "))
 Please enter an integer: 42
 >>> if x < 0:

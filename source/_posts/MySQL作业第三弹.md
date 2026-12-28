@@ -1,7 +1,9 @@
 ---
 title: MySQL作业第三弹
 date: 2019-05-18 20:25:53
-tags:
+categories: [数据库]
+tags: [MySQL, SQL]
+description: "每个部门工资最高的人怎么查？用员工表、座位表和成绩表练习关联查询与排名。"
 ---
 ## 文件转换
 
@@ -12,7 +14,7 @@ tags:
 
 ## 求每个部门薪资最高的人
 我本来想像上次用类似的输出ID最小的Email那题一样，把MIN改成MAX就行了，结果这里还要输出最大的那个人的名字等其他信息，所以我在之前的代码的基础上做了一定的改变
-``` bash
+```sql
 CREATE TABLE Employee (
 ID INT,
 Name VARCHAR(25),
@@ -41,7 +43,7 @@ WHERE E1.DepartmentId = D.Id and E1.Salary = (
 
 ## 座位改变
 我本来以为这里需要用UPDATE语句来进行表的修改，但众所周知，两个数据的交换要引入新的变量，而在SQL里，我还没了解到这方面的内容，所以就仿照网上的大神的写法，写了一个SELECT语言的
-``` bash 
+```sql
 CREATE TABLE seat (
 ID INT,
 Name VARCHAR(25)
@@ -70,7 +72,7 @@ WHERE id % 2=1 AND id =(SELECT COUNT(*) from seat)
 ```
 ## 成绩排序
 此题代码如下
-``` bash 
+```sql
 
 INSERT INTO Scores VALUES(1,3.50);
 INSERT INTO Scores VALUES(2,3.65);

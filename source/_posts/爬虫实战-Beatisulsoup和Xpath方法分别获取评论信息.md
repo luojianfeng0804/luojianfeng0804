@@ -1,7 +1,9 @@
 ---
 title: 爬虫实战 Beatisulsoup和Xpath方法分别获取评论信息
 date: 2019-08-08 19:29:08
-tags:
+categories: [网络爬虫]
+tags: [Python, BeautifulSoup, XPath]
+description: "对同一段网页分别使用 BeautifulSoup 和 XPath，比较两种定位元素、读取评论的写法。"
 ---
 ## 一、[BeautifulSoup](https://blog.csdn.net/qq_37597345/article/details/83781420)
 <!-- more -->
@@ -16,7 +18,7 @@ from bs4 import BeautifulSoup
 #### 2.2.创建BeautifulSoup对象
 以下'lxml'是手动指定的解析器。如果省略，BeautifulSoup一般会选择最合适的解析器来解析这段文档，如果手动指定，那么BeautifulSoup会选择指定的解析器来解析文档。
 方式1. 直接通过字符串创建
-``` bash
+```python
 soup = BeautifulSoup(html_str, 'lxml', from_encoding = 'utf-8')
 
     Example:
@@ -33,7 +35,7 @@ soup = BeautifulSoup(html_str, 'lxml', from_encoding = 'utf-8')
     print(soup.prettify())
 ```
 方式2. 通过html文件来创建
-``` bash
+```python
     from bs4 import BeautifulSoup
     import requests
     import chardet
@@ -59,7 +61,7 @@ d. Comment
 (具体性质和使用方法请查看标题链接)
 
 ### 4.代码实现[参考链接](https://blog.csdn.net/bear_n/article/details/52067523?utm_source=app)
-``` bash
+```python
 from bs4 import BeautifulSoup
 import requests
 import re
@@ -88,7 +90,7 @@ if __name__ == '__main__':
     main()
 ```
 结果如下：
-``` bash
+```text
 楼医生:
 我遇到一个“怪”病人，向大家请教。她，42岁。反复惊吓后晕厥30余年。每次受响声惊吓后发生跌倒，短暂意识丧失。无逆行性遗忘，无抽搐，无口吐白沫，无大小便失禁。多次跌倒致外伤。婴儿时有惊厥史。入院查体无殊。ECG、24小时动态心电图无殊；头颅MRI示小软化灶；脑电图无殊。入院后有数次类似发作。请问该患者该做何诊断，还需做什么检查，治疗方案怎样？
 lion000:
@@ -104,7 +106,7 @@ keys:
 XPath路径描述符号。你可以通过诸如这样的方式检索具有特定属性的节点：
 
 ### 2.xpath用法
-``` bash
+```python
 # element tree: 文档树对象
 from lxml.html import etree
 from fake_useragent import UserAgent
@@ -140,7 +142,7 @@ print(obj.xpath('//ul/li[contains(@class, "four")]/text()'))
 //  表示搜索子孙节点
 
 ### 3.代码实现
-``` bash 
+```python
 import requests
 import re
 from lxml.html import etree
@@ -166,7 +168,7 @@ if __name__ == '__main__':
     main()
 ```
 结果与上一个代码完全相同：
-``` bash
+```text
 楼医生:
 我遇到一个“怪”病人，向大家请教。她，42岁。反复惊吓后晕厥30余年。每次受响声惊吓后发生跌倒，短暂意识丧失。无逆行性遗忘，无抽搐，无口吐白沫，无大小便失禁。多次跌倒致外伤。婴儿时有惊厥史。入院查体无殊。ECG、24小时动态心电图无殊；头颅MRI示小软化灶；脑电图无殊。入院后有数次类似发作。请问该患者该做何诊断，还需做什么检查，治疗方案怎样？
 lion000:

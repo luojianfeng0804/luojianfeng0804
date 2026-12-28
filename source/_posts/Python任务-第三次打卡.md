@@ -1,7 +1,9 @@
 ---
 title: 'Python任务 第三次打卡 '
 date: 2019-06-26 21:43:51
-tags:
+categories: [Python]
+tags: [字典, 集合]
+description: "从按键取值到集合运算，整理字典、集合、条件表达式与循环语句。"
 ---
 ## [字典](https://www.runoob.com/python/python-dictionary.html)
 <!-- more -->
@@ -9,7 +11,7 @@ tags:
 两者之间的区别在于：字典当中的元素是通过键来存取的，而不是通过偏移存取。 
 字典用"{ }"标识。字典由索引(key)和它对应的值value组成。
 简单的操作如下：
-bash ```
+```python
 >>> dict = {}
 >>> dict['one'] = "This is one"
 >>> dict[2] = "This is two"
@@ -18,7 +20,7 @@ This is one
 >>> print (dict[2])              # 输出键为 2 的值
 This is two
 ```
-bash ```
+```python
 >>> tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
 >>> print (tinydict)             # 输出完整的字典
 {'name': 'john', 'code': 6734, 'dept': 'sales'}
@@ -29,7 +31,7 @@ dict_values(['john', 6734, 'sales'])
 ```
 字典的每个键值 key=>value 对用冒号 : 分割，每个键值对之间用逗号 , 分割，整个字典包括在花括号 {} 中 ,键一般是唯一的，如果重复最后的一个键值对会替换前面的，值不需要唯一。
 格式如下所示： 
-bash ```
+```python
 >>> d = {'a': 1, 'b': 2, 'b': '3'}
 >>> d['b']
 '3'
@@ -37,7 +39,7 @@ bash ```
 {'a': 1, 'b': '3'}
 ```
 向字典添加新内容的方法是增加新的键/值对，修改或删除已有键/值对如下实例:
-bash ```
+```python
 >>> d = {'a': 1, 'b': 2}
 >>> d['a'] = 4            #修改字典的数据
 >>> d['c'] = 5            #添加字典里的数据
@@ -51,7 +53,7 @@ bash ```
 {}
 ```
 键必须不可变，所以可以用数字，字符串或元组充当，所以用列表就不行，如下实例：
-bash ```
+```python
 >>> dict = {['Name']: 'Zara', 'Age': 7}
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -86,7 +88,7 @@ Python字典包含了以下内置方法：
 集合（set）是一个无序的不重复元素序列。
 可以使用大括号 { } 或者 set() 函数创建集合，注意：创建一个空集合必须用 set() 而不是 { }，因为 { } 是用来创建一个空字典。 
 创建格式：
-bash ```
+```python
 parame = {value01,value02,...}
 或者
 set(value)
@@ -103,7 +105,7 @@ set(value)
 [完整方法列表看这里](https://www.runoob.com/python3/python3-set.html)
 ## [判断语句](https://www.runoob.com/python3/python3-conditional-statements.html)
 Python中if语句的一般形式如下所示：
-bash ```
+```python
 if condition_1:
     statement_block_1
 elif condition_2:
@@ -112,7 +114,7 @@ else:
     statement_block_3
 ```
 举个例子：
-bash ```
+```python
 >>> a = 4
 >>> if a ==3:
 ...  print('true')
@@ -125,25 +127,25 @@ true
 ```
 ## 三目运算符
 Python中三目运算符其实就是选择语句的变体
-bash ```
+```python
 a if b else c
 ```
 即b是真的则输出a，否则输出c。
 ## [循环语句](https://www.runoob.com/python3/python3-loop.html)
 Python中的循环语句有 for 和 while。
-bash ```
+```python
 while 循环条件:
  循环体
 ```
 是否为循环体主要看缩进是否相同
-bash ```
+```python
 for <variable> in <sequence>:
     <statements>
 else:
     <statements>
 ```
 举个for循环的例子：
-bash ```
+```python
 >>>languages = ["C", "C++", "Perl", "Python"] 
 >>> for x in languages:
 ...     print (x)

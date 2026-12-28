@@ -1,0 +1,5 @@
+<section class="pagehead"><div class="kicker"><i></i>TOPICS</div><h1>专题索引</h1><p>从一个主题开始，按自己的节奏阅读。</p></section>
+<div class="topic-grid"><% for(const c of ce_topics(site.categories)) { const icon=ce_icon(c.name); %>
+<a href="<%= url_for(c.path) %>"><div><span class="tile <%= icon %>"><svg><use href="#<%= icon %>"/></svg></span><span class="qty"><%= c.length %> 篇</span></div><h2><%= c.name %><svg><use href="#up-right"/></svg></h2><p><%= theme.topics[c.name] || ce_summary(c.posts.sort('-date').first()) %></p></a>
+<% } %></div>
+<section class="tag-section"><h2>按标签阅读</h2><div class="tags"><% site.tags.sort('-length').each(t=> { if(t.length) { %><a href="<%= url_for(t.path) %>"># <%= t.name %> <small><%= t.length %></small></a><% } }) %></div></section>

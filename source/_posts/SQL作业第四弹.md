@@ -1,14 +1,16 @@
 ---
 title: SQL作业第四弹
 date: 2019-05-21 21:28:59
-tags:
+categories: [数据库]
+tags: [MySQL, SQL]
+description: "根据行程表和用户表计算每日取消率，再查询部门薪资前三名并处理并列排名。"
 ---
 ## 项目十 
 
 Trips 表中存所有出租车的行程信息，Users 表存所有用户。
 <!--more-->
 写一段 SQL 语句查出2013年10月1日至2013年10月3日期间非禁止用户的取消率。
-``` bash
+```sql
 CREATE TABLE Trips (
 Id INT,
 Client_Id INT,
@@ -57,7 +59,7 @@ GROUP BY Request_at;
 ## 项目十一
 
 输出找出每个部门工资前三高的员工， 将项目7中的employee表清空，重新插入数据
-``` bash
+```sql
 CREATE TABLE Employee (
 ID INT,
 Name VARCHAR(25),
@@ -87,7 +89,7 @@ ORDER BY e.DepartmentId, e.Salary DESC;
 ```
 
 ## 项目十二
-``` bash
+```sql
 SELECT t.score,
 (SELECT COUNT(s.score)+1 
 FROM scores s 

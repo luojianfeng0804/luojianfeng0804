@@ -1,0 +1,11 @@
+{
+  "name": "domutils",
+  "private": true,
+  "description": "Local compatibility exports for the CodeEdge build",
+  "version": "4.1.2-compat.1",
+  "main": "index.cjs",
+  "dependencies": {
+    "domutils-core": "npm:domutils@4.1.2",
+    "domhandler": "6.0.1"
+  }
+}

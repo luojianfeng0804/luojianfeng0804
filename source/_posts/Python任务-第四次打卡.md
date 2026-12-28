@@ -1,7 +1,9 @@
 ---
 title: Python任务-第四次打卡
 date: 2019-06-29 22:51:58
-tags:
+categories: [Python]
+tags: [函数, 文件读写]
+description: "如何给函数传递可变数量的参数？从参数和返回值讲起，接着练习文件与表格读写。"
 ---
 定义一个函数
 <!-- more -->
@@ -33,7 +35,7 @@ return [表达式] 结束函数，选择性地返回一个值给调用方。不�
 ## 不定长参数
 你可能需要一个函数能处理比当初声明时更多的参数。这些参数叫做不定长参数，和上述 2 种参数不同，声明时不会命名。
 Python 允许在形参前面添加一个星号（*），这样就意味着该参数可接收多个参数值，多个参数值被当成元组传入。比如:
-bash ```
+```python
 def printABC(a,*b,**c)
     ......
 ```
@@ -47,7 +49,7 @@ Python open() 方法用于打开一个文件，并返回文件对象，在对文
 注意：使用 open() 方法一定要保证关闭文件对象，即调用 close() 方法。
 open() 函数常用形式是接收两个参数：文件名(file)和模式(mode)。
 完整的语法格式为：
-bash ```
+```python
 open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)
 ```
 * file: 必需，文件路径（相对或者绝对路径）。
@@ -87,7 +89,7 @@ python操作excel主要用到xlrd和xlwt这两个库，即xlrd是读excel，xlwt
 * workbook： 每一个Excel文件就是一个workbook。
 * sheet： 每一个workbook中可以包含多个sheet，具体就对应Excel中我们在左下脚所看到的“sheet1”,“sheet2”等。
 * cell： 每一个sheet就是我们通常所看到的一个表格，可以含有m行，n列，每个确定的行号，列号所对应的一个格子就是一个cell。
-bash ```
+```python
 #打开excel文件
 data=xlrd.open_workbook('data.xlsx')     
 #获取第一张工作表（通过索引的方式）

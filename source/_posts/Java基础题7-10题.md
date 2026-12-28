@@ -1,7 +1,9 @@
 ---
 title: Java基础题7-10题
 date: 2019-05-24 21:01:00
-tags:
+categories: [Java]
+tags: [字符串, 循环]
+description: "把字符串拆成字符数组，统计各类字符，再用循环处理求和、完数与自由落体问题。"
 ---
 
 ## 处理字符串
@@ -10,7 +12,7 @@ tags:
 <!-- more -->
 Java中的字符串和数组的存储方式有区别，在接受完字符串之后最好将其转化为数组方便进行对内部的字符进行检索
 Java中的数组是一个成熟的类，集成了很多功能，在这里直接调用即可
-``` bash
+```java
 import java.util.Scanner;
 
 public class Work07 {
@@ -51,7 +53,7 @@ public class Work07 {
 ## 输入数字求和
 ![](2.jpg)
 这题没什么好说的循环就行了
-``` bash
+```java
 import java.util.Scanner;
 
 public class Work08 {
@@ -79,7 +81,7 @@ public class Work08 {
 ## 求完数
 ![](3.jpg)
 同样是简单的遍历
-``` bash 
+```java
 public class Work09 {
     public static void main(String[] args) {
         System.out.println("1000内的完数有");
@@ -96,7 +98,7 @@ public class Work09 {
 ## 自由落体
 ![](4.jpg)
 这题主要是循环次数的确定问题，我是用的2次来实验结果是否正确，最后我是把这里的2改成10 就可以了
-``` bash 
+```java
 public class Work10 {
     public static void main(String[] args) {
         double value = 100;

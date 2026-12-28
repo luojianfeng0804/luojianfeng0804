@@ -1,0 +1,15 @@
+<% const grouping = page.category || page.tag; %>
+<section class="narrow">
+  <header class="pagehead">
+    <div class="kicker"><i></i><%= grouping ? 'TOPICS' : 'ARCHIVE' %></div>
+    <h1><%= ce_title(page) %></h1>
+    <% if(grouping) { %><p><%= theme.topics[page.category] || '' %> <a class="more" href="<%= url_for('categories/') %>">全部专题 →</a></p>
+    <% } else { %><div class="tags years"><a href="<%= url_for('archives/') %>" <%- !page.year ? 'aria-current="page"' : '' %>>全部 <small><%= site.posts.length %></small></a>
+    <% for(const [year,n] of ce_archives(site.posts)) { %><a href="<%= url_for('archives/'+year+'/') %>" <%- String(page.year)===year ? 'aria-current="page"' : '' %>><%= year %> <small><%= n %></small></a><% } %></div><% } %>
+  </header>
+  <% if (grouping) { page.posts.each(p=> { %><%- partial('_partial/entry',{item:p}) %><% }); } else { let year=''; page.posts.each(p=> { const yr=p.date.format('YYYY'); if (yr!==year) {year=yr; %>
+  <h2 class="timeline-title"><a href="<%= url_for('archives/'+yr+'/') %>"><%= yr %></a></h2><% } %>
+  <div class="timeline"><a class="date" href="<%= url_for('archives/'+p.date.format('YYYY/MM')+'/') %>"><%= date(p.date,'MM.DD') %></a><a href="<%= url_for(p.path) %>"><%= p.title.trim() %></a><span class="muted"><%= p.categories.first()?.name || '' %></span></div>
+  <% }); } %>
+  <%- partial('_partial/pages') %>
+</section>

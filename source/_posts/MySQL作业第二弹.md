@@ -1,7 +1,9 @@
 ---
 title: MySQL作业第二弹
 date: 2019-05-16 19:37:09
-tags:
+categories: [数据库]
+tags: [MySQL, SQL]
+description: "从一张选课表出发，练习分组计数、条件更新、表连接和重复记录的处理。"
 ---
 ## 项目三 
 
@@ -22,7 +24,7 @@ tags:
  | I       | Math       | 
  | A       | Math       | 
 
- ``` bash
+```sql
 CREATE TABLE student (
 ID VARCHAR(9),
 class VARCHAR(25)
@@ -46,7 +48,7 @@ HAVING COUNT(*)  >5;
 这里特意提到了学生和课程有重复对应的情况
 但我在查阅了数据库的书之后
 发现了这么一句话：
-``` bash 
+```sql
 COUNT([DISTINCT|ALL]*)
 ```
 所以说这里是已经对重复的情况进行了规避
@@ -61,7 +63,7 @@ COUNT([DISTINCT|ALL]*)
 |3|C|m|5500| 
 |4|D|f|500|
 交换所有的 f 和 m 值(例如，将所有 f 值更改为 m，反之亦然)。要求使用一个更新查询，并且没有中间临时表。
-``` bash
+```sql
 CREATE TABLE salary (
 ID INT,
 name CHAR,
@@ -82,7 +84,7 @@ SET sex = IF (sex = 'f','m','f');
 ## 项目五
 
 组合两张表
-``` bash
+```sql
 CREATE TABLE Person (
 PersonId INT PRIMARY KEY,
 FirstName VARCHAR(11),
@@ -113,7 +115,7 @@ FROM Person LEFT OUTER JOIN Address ON (Person.PersonId = Address.PersonId);
 ## 项目六
 编写一个 SQL 查询，来删除 email 表中所有重复的电子邮箱，重复的邮箱里只保留 **Id ***最小 *的那个。
 email表见上一篇文章
-``` bash
+```sql
 SELECT Email,MIN(ID)
 FROM email
 GROUP BY Email;

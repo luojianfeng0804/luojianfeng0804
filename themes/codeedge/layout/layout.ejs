@@ -1,0 +1,44 @@
+<%
+const active = page.section || (page.archive ? 'archives' : page.category || page.tag ? 'topics' : is_post() ? 'post' : 'home');
+const name = ce_title(page);
+const title = (name ? name + ' · ' : '') + config.title + (name ? '' : ' · ' + config.subtitle) + (page.current > 1 ? ' · 第 ' + page.current + ' 页' : '');
+const desc = page.description || config.description;
+const canonical = full_url_for(page.path || '');
+const hasMath = body.includes('class="katex"');
+const hasGraph = body.includes('class="mermaid"');
+%><!doctype html>
+<html lang="zh-CN" data-base="<%= config.root %>">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<meta name="description" content="<%= desc %>"><meta name="author" content="<%= config.author %>">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fafaf6">
+<meta property="og:title" content="<%= title %>"><meta property="og:description" content="<%= desc %>"><meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>"><meta property="og:url" content="<%= canonical %>">
+<% if(page.kind) { %><meta name="robots" content="noindex"><% } %>
+<link rel="canonical" href="<%= canonical %>"><link rel="icon" href="<%= url_for('assets/mark.svg') %>" type="image/svg+xml">
+<link rel="alternate" href="<%= url_for('atom.xml') %>" type="application/atom+xml" title="CodeEdge">
+<script>try{const mode=localStorage.getItem('codeedge-theme');if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode}catch{}</script>
+<% if(hasMath) { %><link rel="stylesheet" href="<%= url_for('vendor/katex/katex.min.css') %>"><% } %>
+<link rel="stylesheet" href="<%= url_for('assets/site.css') %>">
+<% if(hasGraph) { %><script defer src="<%= url_for('vendor/mermaid.min.js') %>"></script><% } %>
+<script defer src="<%= url_for('assets/site.js') %>"></script>
+</head>
+<body id="top">
+<%- partial('_partial/symbols') %>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap topbar">
+  <a class="brand" href="<%= url_for('/') %>"><img src="<%= url_for('assets/mark.svg') %>" width="34" height="34" alt=""><%= config.title %></a>
+  <nav class="nav" aria-label="主导航">
+    <% for (const [key,label,path] of [['home','首页','/'],['topics','专题','categories/'],['archives','归档','archives/'],['about','关于','about/']]) { %>
+    <a href="<%= url_for(path) %>" <%- active===key ? 'aria-current="page"' : '' %>><%= label %></a>
+    <% } %>
+  </nav>
+  <div class="controls">
+    <button class="find" type="button" data-search aria-label="搜索文章" aria-haspopup="dialog"><svg><use href="#search"/></svg><span>搜索文章</span><kbd>/</kbd></button>
+    <button class="mode" type="button" data-mode aria-label="切换深浅色"><svg class="day"><use href="#moon"/></svg><svg class="night"><use href="#sun"/></svg></button>
+  </div>
+</div></header>
+<main id="main" class="wrap"><%- body %></main>
+<footer class="footer wrap"><span>© <%= theme.since %>–<%= new Date().getFullYear() %> <%= config.author %> · CodeEdge</span><div><a href="<%= theme.github %>">GitHub</a><a href="<%= url_for('atom.xml') %>"><svg><use href="#rss"/></svg> 订阅</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="finder" aria-label="搜索文章"><div class="searchbar"><svg><use href="#search"/></svg><input type="search" placeholder="输入关键词，搜索标题、标签和正文" aria-label="关键词" autocomplete="off" autofocus><button aria-label="关闭搜索" data-close><svg><use href="#close"/></svg></button></div><p class="hint" role="status"></p><div class="hits"></div></dialog>
+</body></html>

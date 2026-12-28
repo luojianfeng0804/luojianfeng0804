@@ -1,0 +1,5 @@
+<article class="narrow about"><header class="pagehead"><img src="<%= url_for('img/head.jpg') %>" alt="" width="90" height="90"><div class="kicker"><i></i>ABOUT</div><h1>你好，我是 <%= config.author %>。</h1></header>
+<div class="prose"><p>我是一名云计算专业教师。CodeEdge 是我的技术博客，记录编程练习、课堂实践和学习过程。</p>
+<p>2019 年 5 月，我在<a href="<%= url_for('2019/05/08/我的第一篇博客文章/') %>">第一篇笔记</a>里给自己定了一个目标，做完 50 道 Java 基础题，把解题心得写下来。后来，这里又多了 Python、数据库、网页解析和算法题。</p>
+<h2>从哪里开始读</h2><p>想找一组相关练习，可以从<a href="<%= url_for('categories/') %>">专题索引</a>进入。想按时间看看我当时在学什么，可以翻一翻<a href="<%= url_for('archives/') %>">文章归档</a>。旧文章保留了写作时的环境和思路，示例中的版本与接口可能已经变化。</p></div>
+<div class="actions"><a class="primary" href="<%= theme.github %>"><svg><use href="#github"/></svg> GitHub</a><a class="plain" href="<%= url_for('atom.xml') %>"><svg><use href="#rss"/></svg> 订阅文章</a></div></article>

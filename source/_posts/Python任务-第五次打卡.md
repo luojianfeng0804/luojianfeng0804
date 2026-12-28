@@ -1,14 +1,16 @@
 ---
 title: 'Python任务-第五次打卡 '
 date: 2019-07-02 08:21:27
-tags:
+categories: [Python]
+tags: [面向对象, 正则表达式]
+description: "用类和继承组织代码，再用 match、search 和 sub 对比正则匹配、查找与替换。"
 ---
 ## [类与对象](https://www.runoob.com/python3/python3-class.html)
 <!-- more -->
 ### 类的定义
 Python中的类与对象的思想与C++、Java十分相似，区别主要在语法方面。
 类的申明：
-bash ```
+```python
 class ClassName:
     <statement-1>
     .
@@ -17,7 +19,7 @@ class ClassName:
     <statement-N>
 ```
 类有一个名为 __init__() 的特殊方法（构造方法），该方法在类实例化时会自动调用，像下面这样：
-bash ```
+```python
 def __init__(self):
     self.data = []
 ```
@@ -29,7 +31,7 @@ self 代表的是类的实例，代表当前对象的地址，而 self.class 则
 ![](2.jpg)
 ### 类的继承
 Python 同样支持类的继承，派生类的定义如下所示:
-bash ```
+```python
 class DerivedClassName(BaseClassName1):
     <statement-1>
     .
@@ -85,7 +87,7 @@ re 模块也提供了与这些方法功能完全一致的函数，这些函数�
 ### re.match函数
 re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match()就返回none。
 函数语法：
-bash ```
+```python
 re.match(pattern, string, flags=0)
 ```
 函数参数说明：
@@ -98,7 +100,7 @@ re.match(pattern, string, flags=0)
 ### re.search方法
 re.search 扫描整个字符串并返回第一个成功的匹配。
 函数语法：
-bash ```
+```python
 re.search(pattern, string, flags=0)
 ```
 函数参数说明：
@@ -113,7 +115,7 @@ re.match只匹配字符串的开始，如果字符串开始不符合正则表达
 ### 检索和替换
 Python 的re模块提供了re.sub用于替换字符串中的匹配项。
 语法：
-bash ```
+```python
 re.sub(pattern, repl, string, count=0, flags=0)
 ```
 参数：

@@ -1,7 +1,9 @@
 ---
 title: MySQL作业第一弹
 date: 2019-05-13 14:43:48
-tags:
+categories: [数据库]
+tags: [MySQL, SQL]
+description: "在 Windows 下安装并启动 MySQL，创建第一张表，再用分组查询找出重复的邮箱。"
 ---
 
 最近报名参加了一个SQL的学习组织，希望能通过这次的学习来弥补一下我薄弱的SQL基础吧！
@@ -17,7 +19,7 @@ MySQL是数据库的载体也是数据库运行与处理的平台，下面简单
 ![](1.jpg)
 出现了两个mysql-8.0.16-winx64，不过没关系，都是小问题
 然后在文件夹下新建一个名为my的记事本文件，内容是：
-``` bash
+```ini
 [mysql]
 # 设置mysql客户端默认字符集
 default-character-set=utf8
@@ -37,11 +39,11 @@ character-set-server=utf8
 default-storage-engine=INNODB
 ```
 这里一定要注意
-``` bash
+```ini
  basedir=C:\\web\\mysql-8.0.11
 ```
 的文件路径要改成自己的文件夹路径，比如我的就要改成
-``` bash 
+```shell
 E:\mysql-8.0.16-winx64\mysql-8.0.16-winx64
 ```
 不然在安装过程中会出现错误~~这里爆出的错误真的困扰了我好久~~
@@ -49,7 +51,7 @@ E:\mysql-8.0.16-winx64\mysql-8.0.16-winx64
 接下来就启动 MySQL 数据库：
 以管理员身份打开 cmd 命令行工具，切换你安装路径的\bin文件夹下~~一定要记得用管理员身份打开cmd，不然又是各种错误~~
 然后运行命令
-``` bash 
+```shell
 mysqld --initialize --console
 ```
 初始化目录
@@ -58,7 +60,7 @@ mysqld --initialize --console
 ### 启动服务器
 
 输入以下命令即可启动服务器：
-``` bash 
+```shell
 net start mysql
 ```
 之后就是登陆了
@@ -66,14 +68,14 @@ net start mysql
 ### 登陆服务器
 
 在启动服务器之后的cmd界面键入
-``` bash 
+```shell
 mysql -u root -p  #完整格式是mysql -h 主机名 -u 用户名 -p，其中各参数的说明如下，本地登陆按前面的就好
 # -h : 指定客户端所要登录的 MySQL 主机名, 登录本机(localhost 或 127.0.0.1)该参数可以省略;
 # -u : 登录的用户名;
 # -p : 告诉服务器将会使用一个密码来登录, 如果所要登录的用户名密码为空, 可以忽略此选项。
 ```
 然后会提示
-``` bash 
+```shell
 Enter password:
 ```
 这时就输入之前的密码然后回车（第一次输入会让你修改密码）
@@ -92,13 +94,13 @@ navicat的安装也没什么好说的，只是与MySQL连接时出了些问题�
 ## 查询语句的编写
 
 基本的创建语句与插入语句都是用的提供好的，例如：
-``` bash
+```sql
 CREATE TABLE email (
 ID INT NOT NULL PRIMARY KEY,
 Email VARCHAR(255)
 );
 ```
-``` bash
+```sql
 INSERT INTO email VALUES('1','a@b.com');
 INSERT INTO email VALUES('2','c@d.com');
 INSERT INTO email VALUES('3','a@b.com');
@@ -106,20 +108,20 @@ INSERT INTO email VALUES('3','a@b.com');
 其中创建表()内的每一行代表了一个码的属性设置，其中主码需要特别在后面注明PRIMARY KEY
 
 作业要求的两个查询语句我是这么写的：
-``` bash
+```sql
 SELECT Email 
 FROM email
 GROUP BY Email 
 HAVING count(Email) > 1;
 ```
-``` bash
+```sql
 SELECT name,population,area 
 FROM world
 WHERE (area>3000000)OR(population>25000000 AND GDP>20000000); 
 ```
 这些语句是我按照王珊老师的数据库系统概论一书上的代码编的
 同时看到有些大佬是这么写的：
-``` bash 
+```sql
 SELECT email 
 FROM email
 WHERE email in (SELECT 

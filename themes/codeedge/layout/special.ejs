@@ -1,0 +1,5 @@
+<article class="narrow special"><div class="kicker"><i></i><%= page.kind==='missing'?'404':'ARCHIVE' %></div><h1><%= page.title %></h1>
+<% if(page.kind==='legacy') { %><time datetime="2019-12-28T11:39:54.000Z">2019 年 12 月 28 日</time><p>这篇历史记录仅有标题，原页面没有正文。</p><a class="more" href="<%= url_for('archives/2019/12/') %>">查看当月归档 →</a>
+<% } else if(page.kind==='month') { %><div class="timeline"><span class="date">12.28</span><a href="<%= url_for('2019/12/28/x/') %>">x</a><span class="muted">历史记录</span></div>
+<% } else { %><p>这个地址没有找到对应的文章，可以搜索标题或按时间查找。</p><button type="button" class="plain" data-search>搜索文章 <svg><use href="#search"/></svg></button><% } %>
+<div class="actions"><a class="primary" href="<%= url_for('archives/') %>">全部归档 <svg><use href="#arrow"/></svg></a><a class="plain" href="<%= url_for('/') %>">回到首页</a></div></article>

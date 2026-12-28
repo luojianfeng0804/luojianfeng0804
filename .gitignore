@@ -7,3 +7,8 @@ public/
 .deploy*/
 *.msi
 微信图片_*.png
+.env
+.env.*
+source/_drafts/
+*.local.yml
+.cache/
